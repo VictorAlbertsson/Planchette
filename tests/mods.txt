@@ -1,0 +1,28 @@
+# The mods Planchette's test server and client load, besides Planchette itself (the newest jar in build/libs).
+# Each line is a file in the Hardcoded pack's mods/ folder, so the tests use exactly the pack's versions:
+#   - a packwiz metadata file (*.pw.toml): downloaded and checked against its hash. If it says side = "client" or
+#     side = "server", the mod goes to that side only;
+#   - a jar bundled in the pack: a file name, or a pattern matching exactly one jar.
+# The list is the dependency closure of Hex Casting, Hexal, MoreIotas and KubeJS, read from their jars on
+# 2026-12-18. NeoForge refuses to start when a required mod is missing, and names it in the log.
+# Whether Planchette depends on MoreIotas and Hexal is under investigation (DESIGN.md, To investigate). Until then
+# both are here; GeckoLib is here only for Hexal.
+
+# Hex Casting and its add-ons (bundled in the pack: no release of them exists for 1.21.1 NeoForge)
+hexcasting-neoforge-*.jar
+paucal-*.jar
+hexal-neoforge-*.jar
+moreiotas-neoforge-*.jar
+
+# What they need
+patchouli.pw.toml
+caelus.pw.toml
+inline.pw.toml
+cloth-config.pw.toml
+geckolib.pw.toml
+kotlin-for-forge.pw.toml
+architectury-api.pw.toml
+
+# KubeJS, which runs the tests
+kubejs.pw.toml
+rhino.pw.toml
